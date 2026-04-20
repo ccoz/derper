@@ -1,0 +1,14 @@
+config:
+  AdminToken: ""
+  Address: ":8080"
+  DataPath: "./data"
+  Account: ""
+  ApiKey: ""
+  FetchInterval: 6h0m0s
+  DeleteInterval: 24h0m0s
+  UpdateInterval: 4h0m0s
+  DERPMapPolicy:
+    BaselineBandwidth: 2
+    CheckDuration: 10s
+    RecheckInterval: 1h0m0s
+    TestConcurrency: 1

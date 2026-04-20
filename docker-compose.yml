@@ -1,0 +1,14 @@
+version: "3"
+services:
+  derper:
+    image: ghcr.io/ccoz/derper:latest
+    container_name: derper
+    working_dir: /app
+    command:
+      - server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      - ./derper.yaml:/app/derper.yaml
+    restart: always
