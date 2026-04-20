@@ -11,44 +11,61 @@
     .chips,.actions,.stat-row,.meta-row,.filters,.list-grid,.rankings{display:grid;gap:12px}.chips{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:18px}.chip{padding:10px 12px;border-radius:999px;background:rgba(28,53,78,.06);color:var(--muted);font-size:13px;font-weight:600}.chip strong{color:var(--text)}.chip.ok{background:var(--accent-soft);color:#0a5e5a}.hero-side{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(245,238,228,.8));border:1px solid rgba(28,53,78,.08)}.hero-side p{margin:8px 0 0;color:var(--muted);font-size:14px}.actions{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:1px solid transparent;border-radius:12px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;background:linear-gradient(135deg,var(--accent),#148a83);color:#fff;box-shadow:0 14px 30px rgba(13,122,116,.2)}.btn:hover{transform:translateY(-1px)}.btn.secondary,.btn.link{background:rgba(255,255,255,.75);border-color:var(--line);box-shadow:none;color:var(--text)}.btn:disabled{cursor:not-allowed;opacity:.48;transform:none;box-shadow:none}.sync{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(28,53,78,.05);color:var(--muted);font-size:14px}.sync strong{color:var(--text)}
     .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.9fr);gap:20px;align-items:start}.main,.side{display:flex;flex-direction:column;gap:20px}.section{padding:24px}.section[id]{scroll-margin-top:18px}.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}.head p{margin:6px 0 0;color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{padding:18px;border-radius:18px;background:var(--panel-strong);border:1px solid rgba(28,53,78,.08)}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.metric strong{display:block;margin-top:10px;font-size:clamp(24px,3vw,34px);line-height:1}.metric small{display:block;margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5}.stat-row{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}.stat{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(28,53,78,.05);color:var(--muted);font-size:13px;font-weight:600}.stat strong{font-size:18px;color:var(--text)}
     .filters{grid-template-columns:repeat(4,minmax(0,1fr))}.field{display:flex;flex-direction:column;gap:8px}.field label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.field input,.field select,.toggle{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.78);color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:rgba(13,122,116,.4);box-shadow:0 0 0 4px rgba(13,122,116,.12)}.toggle{display:flex;align-items:center;gap:10px}.toggle input{width:18px;height:18px;accent-color:var(--accent)}.meta-row{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;color:var(--muted);font-size:13px}.meta{padding:10px 12px;border-radius:999px;background:rgba(28,53,78,.05)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.alert{display:none;padding:14px 16px;border-radius:14px;background:var(--danger-soft);color:var(--danger);font-size:14px;line-height:1.6}.alert.show{display:block}
-    .list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;background:var(--panel-strong);border:1px solid rgba(28,53,78,.08);min-height:220px}.card-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.card p{margin:6px 0 0;color:var(--muted);font-size:13px;word-break:break-word}.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}.badge::before{content:"";width:8px;height:8px;border-radius:999px;background:currentColor}.badge.alive{background:var(--accent-soft);color:#0a5e5a}.badge.error{background:var(--danger-soft);color:var(--danger)}.badge.unknown{background:var(--warn-soft);color:#875a1e}.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mini div{padding:12px;border-radius:14px;background:rgba(28,53,78,.05)}.mini span{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.mini strong{display:block;margin-top:8px;font-size:17px;word-break:break-word}.nodes{display:flex;flex-wrap:wrap;gap:8px}.node{display:inline-flex;gap:8px;max-width:100%;padding:8px 10px;border-radius:999px;background:#fff;border:1px solid rgba(28,53,78,.08);color:var(--muted);font-size:13px;word-break:break-word}.node strong{color:var(--text)}.empty{display:grid;place-items:center;min-height:260px;padding:24px;border-radius:18px;background:rgba(255,255,255,.72);border:1px dashed rgba(28,53,78,.16);color:var(--muted);text-align:center}
+    .list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;background:var(--panel-strong);border:1px solid rgba(28,53,78,.08);min-height:220px}.card-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.card p{margin:6px 0 0;color:var(--muted);font-size:13px;word-break:break-word}.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}.badge::before{content:"";width:8px;height:8px;border-radius:999px;background:currentColor}.badge.alive{background:var(--accent-soft);color:#0a5e5a}.badge.error{background:var(--danger-soft);color:var(--danger)}.badge.unknown{background:var(--warn-soft);color:#875a1e}.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini div{padding:12px;border-radius:14px;background:rgba(28,53,78,.05)}.mini span{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.mini strong{display:block;margin-top:8px;font-size:17px;word-break:break-word}.nodes{display:flex;flex-wrap:wrap;gap:8px}.node{display:inline-flex;gap:8px;max-width:100%;padding:8px 10px;border-radius:999px;background:#fff;border:1px solid rgba(28,53,78,.08);color:var(--muted);font-size:13px;word-break:break-word}.node strong{color:var(--text)}.empty{display:grid;place-items:center;min-height:260px;padding:24px;border-radius:18px;background:rgba(255,255,255,.72);border:1px dashed rgba(28,53,78,.16);color:var(--muted);text-align:center}
     .rankings{grid-template-columns:1fr}.rank{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:16px;background:rgba(255,255,255,.76);border:1px solid rgba(28,53,78,.08)}.rank-no{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,rgba(13,122,116,.15),rgba(233,156,87,.18));font:700 15px var(--display)}.rank strong{display:block;word-break:break-word}.rank span{display:block;margin-top:5px;color:var(--muted);font-size:13px;line-height:1.6;word-break:break-word}.note{margin-top:12px;color:var(--muted);font-size:13px}.output{margin:0;min-height:180px;max-height:360px;padding:16px;border-radius:16px;background:#17202b;color:#d8f4ef;font:13px/1.6 "IBM Plex Mono","Consolas",monospace;white-space:pre-wrap;overflow:auto;word-break:break-word}.soft{padding:14px 16px;border-radius:14px;background:var(--accent-soft);color:var(--muted);font-size:14px;line-height:1.7}.soft.warn{background:var(--danger-soft);color:#7c433c}.loading #refreshBtn{color:transparent;pointer-events:none;position:relative}.loading #refreshBtn::after{content:"刷新中";position:absolute;inset:0;display:grid;place-items:center;color:#fff}
     @media (max-width:980px){.hero,.layout{grid-template-columns:1fr}.stats,.filters,.list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media (max-width:640px){.page{width:min(100vw - 12px,1240px);padding-top:12px}.hero,.section{padding:18px}.actions,.stats,.filters,.list-grid,.mini,.stat-row,.meta-row{grid-template-columns:1fr}.sync,.head,.card-top{flex-direction:column;align-items:flex-start}}
+  </style>
+  <style>
+    .filters{grid-template-columns:repeat(12,minmax(0,1fr))}
+    .field{grid-column:span 3;min-width:0}
+    .field.compact{grid-column:span 2}
+    .field.wide{grid-column:span 4}
+    .field input,.field select{width:100%;min-width:0}
+    .toggle{height:auto;min-height:46px;padding:10px 14px;align-items:center}
+    .toggle span{min-width:0;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+    .card-top>div{min-width:0}
+    .badge{justify-content:center;min-width:86px;padding:8px 14px;white-space:nowrap;flex:0 0 auto}
+    .rank{gap:14px;align-items:center}
+    .rank-mark{position:relative;display:grid;place-items:center;width:52px;min-width:52px;height:42px}
+    .rank-no{position:absolute;top:-4px;left:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:linear-gradient(135deg,rgba(13,122,116,.16),rgba(233,156,87,.22));box-shadow:0 10px 18px rgba(23,36,49,.12);font:700 12px/1 var(--display);color:var(--text)}
+    .rank-flag{display:block;width:40px;height:28px;border-radius:10px;border:1px solid rgba(28,53,78,.12);box-shadow:0 10px 18px rgba(23,36,49,.08);background-color:#de2910;background-repeat:no-repeat;background-position:center;background-size:cover;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Crect width='30' height='20' rx='2' fill='%23DE2910'/%3E%3Cpath fill='%23FFDE00' d='M6 2.4l.9 2.4h2.5L7.3 6.3l.9 2.5L6 7.3 3.8 8.8l.9-2.5-2.1-1.5h2.5zM11.2 2.6l.4 1h1l-.8.6.3 1-.9-.6-.8.6.3-1-.8-.6h1zM12.7 5.2l.4 1h1l-.8.6.3 1-.9-.6-.8.6.3-1-.8-.6h1zM12.2 8.2l.4 1h1l-.8.6.3 1-.9-.6-.8.6.3-1-.8-.6h1zM10.2 10.4l.4 1h1l-.8.6.3 1-.9-.6-.8.6.3-1-.8-.6h1z'/%3E%3C/svg%3E")}
+    .rank-copy{min-width:0}
+    @media (max-width:980px){.filters{grid-template-columns:repeat(6,minmax(0,1fr))}.field,.field.compact{grid-column:span 3}.field.wide{grid-column:span 6}}
+    @media (max-width:640px){.field,.field.compact,.field.wide{grid-column:auto}}
   </style>
 </head>
 <body>
   <div class="page" id="app">
     <section class="panel hero">
       <div>
-        <p class="eyebrow">Derper 节点总览</p>
-        <h1>一眼看清节点质量，快速找到更稳更快的线路。</h1>
-        <p class="lead">这里汇总了节点健康、延迟、吞吐与优选结果，让日常观察、筛选和手动同步都能在一个页面内完成，不用再来回切换多个入口。</p>
+        <p class="eyebrow">Derper Dashboard</p>
+        <h1>控制台</h1>
+        <p class="lead">节点状态、延迟、带宽和排序结果，支持筛选、查看与策略同步</p>
         <div class="chips">
-          <div class="chip"><strong>源数据刷新</strong> {{ .FetchInterval }}</div>
-          <div class="chip"><strong>测速复检</strong> {{ .RecheckInterval }}</div>
-          <div class="chip"><strong>策略同步</strong> {{ .UpdateInterval }}</div>
-          <div class="chip"><strong>并发测速</strong> {{ .TestConcurrency }}</div>
-          <div class="chip"><strong>性能基线</strong> {{ printf "%.2f" .BaselineBandwidth }} Mbps</div>
-          {{ if .TailscaleEnabled }}<div class="chip ok">同步能力已就绪</div>{{ else }}<div class="chip">同步能力未开启</div>{{ end }}
+          <div class="chip"><strong>数据刷新</strong> {{ .FetchInterval }}</div>
+          <div class="chip"><strong>复检周期</strong> {{ .RecheckInterval }}</div>
+          <div class="chip"><strong>同步周期</strong> {{ .UpdateInterval }}</div>
+          <div class="chip"><strong>测速并发</strong> {{ .TestConcurrency }}</div>
+          <div class="chip"><strong>最低带宽</strong> {{ printf "%.2f" .BaselineBandwidth }} Mbps</div>
+          {{ if .TailscaleEnabled }}<div class="chip ok">同步已配置</div>{{ else }}<div class="chip">同步未配置</div>{{ end }}
         </div>
       </div>
       <aside class="hero-side">
         <div>
-          <h2>操作台</h2>
-          <p>常用动作都收在这里，更适合日常查看、筛选和同步操作。</p>
+          <h2>快捷操作</h2>
         </div>
         <div class="actions">
-          <button class="btn" type="button" id="refreshBtn">刷新总览</button>
-          <a class="btn secondary" href="#rankSection">优选排行</a>
-          <a class="btn link" href="#filterSection">筛选节点</a>
+          <button class="btn" type="button" id="refreshBtn">刷新数据</button>
+          <a class="btn secondary" href="#rankSection">节点排行</a>
+          <a class="btn link" href="#filterSection">筛选条件</a>
           <a class="btn link" href="#listSection">节点列表</a>
           <a class="btn link" href="#syncSection">策略同步</a>
-          {{ if .AdminEnabled }}<a class="btn link" href="/admin" target="_blank" rel="noreferrer">管理后台</a>{{ else }}<a class="btn link" href="#overviewSection">健康概览</a>{{ end }}
+          {{ if .AdminEnabled }}<a class="btn link" href="/admin" target="_blank" rel="noreferrer">管理后台</a>{{ else }}<a class="btn link" href="#overviewSection">概览</a>{{ end }}
         </div>
         <div class="sync">
-          <span id="syncHint">正在准备节点总览，请稍候。</span>
-          <strong id="lastUpdated">尚未刷新</strong>
+          <span id="syncHint">加载节点数据中</span>
+          <strong id="lastUpdated">未刷新</strong>
         </div>
       </aside>
     </section>
@@ -58,17 +75,17 @@
         <section class="panel section" id="overviewSection">
           <div class="head">
             <div>
-              <h2>运行概览</h2>
-              <p>从整体健康、吞吐表现和平均延迟几个角度，快速判断当前节点池的可用性与覆盖情况。</p>
+              <h2>概览</h2>
+              <p>展示节点数量、覆盖范围、带宽与延迟。</p>
             </div>
           </div>
           <div class="stats">
-            <article class="metric"><span>节点总量</span><strong id="metricTotal">--</strong><small id="metricTotalNote">等待数据</small></article>
-            <article class="metric"><span>当前结果</span><strong id="metricVisible">--</strong><small id="metricVisibleNote">等待数据</small></article>
-            <article class="metric"><span>覆盖地区</span><strong id="metricCoverage">--</strong><small id="metricCoverageNote">等待数据</small></article>
-            <article class="metric"><span>最佳吞吐</span><strong id="metricBandwidth">--</strong><small id="metricBandwidthNote">等待数据</small></article>
-            <article class="metric"><span>平均延迟</span><strong id="metricLatency">--</strong><small id="metricLatencyNote">等待数据</small></article>
-            <article class="metric"><span>节点实例</span><strong id="metricNodes">--</strong><small id="metricNodesNote">等待数据</small></article>
+            <article class="metric"><span>节点总量</span><strong id="metricTotal">--</strong><small id="metricTotalNote">加载中</small></article>
+            <article class="metric"><span>结果数量</span><strong id="metricVisible">--</strong><small id="metricVisibleNote">加载中</small></article>
+            <article class="metric"><span>覆盖地区</span><strong id="metricCoverage">--</strong><small id="metricCoverageNote">加载中</small></article>
+            <article class="metric"><span>最高带宽</span><strong id="metricBandwidth">--</strong><small id="metricBandwidthNote">加载中</small></article>
+            <article class="metric"><span>平均延迟</span><strong id="metricLatency">--</strong><small id="metricLatencyNote">加载中</small></article>
+            <article class="metric"><span>节点实例</span><strong id="metricNodes">--</strong><small id="metricNodesNote">加载中</small></article>
           </div>
           <div class="stat-row">
             <div class="stat"><span>可用</span><strong id="statusAlive">--</strong></div>
@@ -80,30 +97,26 @@
         <section class="panel section" id="filterSection">
           <div class="head">
             <div>
-              <h2>筛选与检索</h2>
-              <p>按状态、延迟、带宽和关键词快速收窄范围，帮助你更快锁定合适的节点。</p>
+              <h2>筛选</h2>
+              <p>按状态、延迟、带宽和关键词过滤节点。</p>
             </div>
           </div>
           <div class="alert" id="errorBanner"></div>
           <form id="filtersForm">
             <div class="filters">
-              <div class="field"><label for="statusField">状态</label><select id="statusField"><option value="alive" selected>可用优先</option><option value="error">异常节点</option><option value="unknown">待测速</option></select></div>
-              <div class="field"><label for="latencyField">延迟上限</label><input id="latencyField" type="text" placeholder="例如 500ms"></div>
-              <div class="field"><label for="bandwidthField">带宽下限</label><input id="bandwidthField" type="text" placeholder="例如 2Mbps"></div>
-              <div class="field"><label for="searchField">关键词</label><input id="searchField" type="search" placeholder="地区、主机名、IP"></div>
-              <div class="field"><label>显示全部</label><div class="toggle"><input id="allField" type="checkbox"><span>忽略状态与阈值限制</span></div></div>
-              <div class="field"><label>自动刷新</label><div class="toggle"><input id="autoRefreshField" type="checkbox" checked><span>每 30 秒刷新一次</span></div></div>
-              <div class="field"><label>当前条件</label><div class="toggle"><span id="queryPreview">仅查看可用节点</span></div></div>
-              <div class="field"><label>列表状态</label><div class="toggle"><span id="listSummary">等待首次加载</span></div></div>
+              <div class="field compact"><label for="statusField">状态</label><select id="statusField"><option value="alive" selected>可用优先</option><option value="error">异常节点</option><option value="unknown">待测速</option></select></div>
+              <div class="field"><label for="latencyField">延迟上限</label><input id="latencyField" type="text" placeholder="500ms"></div>
+              <div class="field"><label for="bandwidthField">带宽下限</label><input id="bandwidthField" type="text" placeholder="2Mbps"></div>
+              <div class="field wide"><label for="searchField">关键词</label><input id="searchField" type="search" placeholder="地区、主机名、IP"></div>
             </div>
             <div class="toolbar">
-              <button class="btn" type="submit">更新结果</button>
+              <button class="btn" type="submit">应用筛选</button>
               <button class="btn secondary" type="button" id="resetBtn">重置</button>
             </div>
           </form>
           <div class="meta-row">
-            <div class="meta">默认视图会优先聚焦当前可用节点，便于快速查看线上质量。</div>
-            <div class="meta">筛选结果会同步影响节点列表，并与优选排行保持同一轮刷新节奏。</div>
+            <div class="meta">默认显示可用节点。</div>
+            <div class="meta">筛选结果同步到列表与排行。</div>
           </div>
         </section>
 
@@ -111,7 +124,7 @@
           <div class="head">
             <div>
               <h2>节点列表</h2>
-              <p>优先展示吞吐更高的节点，再结合延迟排序，帮助你快速浏览当前表现更好的候选项。</p>
+              <p>按带宽与延迟排序显示节点。</p>
             </div>
           </div>
           <div class="list-grid" id="regionsGrid"></div>
@@ -122,23 +135,23 @@
         <section class="panel section" id="rankSection">
           <div class="head">
             <div>
-              <h3>优选排行</h3>
-              <p>这里展示当前表现更好的节点名单，方便你快速查看优先级和整体梯队变化。</p>
+              <h3>节点排行</h3>
+              <p>显示当前节点排序结果。</p>
             </div>
           </div>
           <div class="rankings" id="rankList"></div>
-          <p class="note">榜单会随着测速与刷新结果变化，适合用于日常观察和人工确认。</p>
+          <p class="note">排序结果随测速更新。</p>
         </section>
 
         <section class="panel section" id="syncSection">
           <div class="head">
             <div>
               <h3>策略同步</h3>
-              <p>确认当前优选结果后，可以在这里发起一次手动同步，并查看执行反馈。</p>
+              <p>将当前排序结果同步到策略配置。</p>
             </div>
           </div>
-          {{ if .TailscaleEnabled }}<div class="soft" id="updateNote">检测到同步所需配置，当前可以直接执行一次手动同步。</div><button class="btn" type="button" id="updateBtn">同步当前优选结果</button>{{ else }}<div class="soft warn" id="updateNote">当前尚未完成同步配置，因此这里只展示结果，不提供实际同步动作。</div><button class="btn" type="button" id="updateBtn" disabled>同步当前优选结果</button>{{ end }}
-          <pre class="output" id="updateOutput">同步完成后的反馈会显示在这里。</pre>
+          {{ if .TailscaleEnabled }}<div class="soft" id="updateNote">已检测到同步配置，可执行手动同步。</div><button class="btn" type="button" id="updateBtn">执行同步</button>{{ else }}<div class="soft warn" id="updateNote">未配置同步，仅显示结果。</div><button class="btn" type="button" id="updateBtn" disabled>执行同步</button>{{ end }}
+          <pre class="output" id="updateOutput">执行结果将在此显示。</pre>
         </section>
       </aside>
     </div>
@@ -158,10 +171,6 @@
         latencyField: document.getElementById('latencyField'),
         bandwidthField: document.getElementById('bandwidthField'),
         searchField: document.getElementById('searchField'),
-        allField: document.getElementById('allField'),
-        autoRefreshField: document.getElementById('autoRefreshField'),
-        queryPreview: document.getElementById('queryPreview'),
-        listSummary: document.getElementById('listSummary'),
         errorBanner: document.getElementById('errorBanner'),
         resetBtn: document.getElementById('resetBtn'),
         regionsGrid: document.getElementById('regionsGrid'),
@@ -246,7 +255,6 @@
       function area(region) { return (region.RegionCode || region.RegionName || '').split('-')[0] || 'Unknown'; }
       function buildQuery() {
         var params = new URLSearchParams();
-        if (els.allField.checked) { params.set('all', 'true'); return params; }
         if (els.statusField.value) params.set('status', els.statusField.value);
         if (els.latencyField.value.trim()) params.set('latency-limit', els.latencyField.value.trim());
         if (els.bandwidthField.value.trim()) params.set('bandwidth-limit', els.bandwidthField.value.trim());
@@ -255,21 +263,6 @@
       function queryUrl() {
         var query = buildQuery().toString();
         return '/derp.json' + (query ? '?' + query : '');
-      }
-      function buildConditionSummary() {
-        if (els.allField.checked) return '显示全部节点';
-        var statusText = els.statusField.value === 'alive' ? '可用优先' : els.statusField.value === 'error' ? '仅看异常' : '等待测速';
-        var parts = [statusText];
-        if (els.latencyField.value.trim()) parts.push('延迟≤' + els.latencyField.value.trim());
-        if (els.bandwidthField.value.trim()) parts.push('带宽≥' + els.bandwidthField.value.trim());
-        return parts.join(' · ');
-      }
-      function updateQueryUI() {
-        els.queryPreview.textContent = buildConditionSummary();
-        var disabled = els.allField.checked;
-        els.statusField.disabled = disabled;
-        els.latencyField.disabled = disabled;
-        els.bandwidthField.disabled = disabled;
       }
       function applySearch() {
         var keyword = els.searchField.value.trim().toLowerCase();
@@ -292,13 +285,13 @@
         els.metricTotal.textContent = n(state.all.length);
         els.metricTotalNote.textContent = '可用 ' + alive + ' / 异常 ' + error + ' / 待测 ' + unknown;
         els.metricVisible.textContent = n(state.visible.length);
-        els.metricVisibleNote.textContent = state.visible.length === state.server.length ? '关键词未进一步缩小结果范围' : '当前条件命中 ' + n(state.server.length) + ' 个节点组';
+        els.metricVisibleNote.textContent = state.visible.length === state.server.length ? '与筛选结果一致' : '筛选命中 ' + n(state.server.length) + ' 个节点组';
         els.metricCoverage.textContent = n(coverage);
-        els.metricCoverageNote.textContent = '按地区标识估算的覆盖范围';
+        els.metricCoverageNote.textContent = '按地区标识统计';
         els.metricBandwidth.textContent = best ? best.Bandwidth : '--';
-        els.metricBandwidthNote.textContent = best ? best.RegionName : '当前没有带宽结果';
+        els.metricBandwidthNote.textContent = best ? best.RegionName : '无数据';
         els.metricLatency.textContent = fmtLatency(avgLatency);
-        els.metricLatencyNote.textContent = aliveLatency.length ? '统计自 ' + n(aliveLatency.length) + ' 个可用节点组' : '当前没有延迟结果';
+        els.metricLatencyNote.textContent = aliveLatency.length ? '基于 ' + n(aliveLatency.length) + ' 个可用节点组' : '无数据';
         els.metricNodes.textContent = n(totalNodes);
         els.metricNodesNote.textContent = '平均每组 ' + (state.all.length ? (totalNodes / state.all.length).toFixed(1) : '0') + ' 个节点';
         els.statusAlive.textContent = n(alive);
@@ -306,40 +299,29 @@
         els.statusUnknown.textContent = n(unknown);
       }
       function renderRegions() {
-        if (!state.visible.length) { els.regionsGrid.innerHTML = '<div class="empty">当前条件下没有匹配的节点。<br>可以放宽条件，或等待新一轮测速结果。</div>'; return; }
+        if (!state.visible.length) { els.regionsGrid.innerHTML = '<div class="empty">无匹配节点。<br>请调整筛选条件或等待测速更新。</div>'; return; }
         els.regionsGrid.innerHTML = state.visible.map(function (region) {
-          var nodesHtml = region.Nodes.length ? region.Nodes.map(function (node) {
-            var host = escapeHtml(node.HostName || 'unknown-host');
-            var ip = escapeHtml(node.IPv4 || node.IPv6 || '');
-            return '<span class="node"><strong>' + host + '</strong>' + (ip ? '<span>' + ip + '</span>' : '') + '</span>';
-          }).join('') : '<span class="node">没有可展示的节点</span>';
-          var desc = region.Error ? escapeHtml(region.Error) : escapeHtml(region.RegionCode || '未提供地区标识');
-          return '<article class="card"><div class="card-top"><div><h3>' + escapeHtml(region.RegionName) + '</h3><p>' + desc + '</p></div><span class="badge ' + escapeHtml(region.StatusTone) + '">' + escapeHtml(region.StatusLabel) + '</span></div><div class="mini"><div><span>吞吐</span><strong>' + escapeHtml(region.Bandwidth || '--') + '</strong></div><div><span>延迟</span><strong>' + escapeHtml(region.Latency || '--') + '</strong></div><div><span>节点数</span><strong>' + escapeHtml(String(region.NodeCount)) + '</strong></div></div><div class="nodes">' + nodesHtml + '</div></article>';
+          return '<article class="card"><div class="card-top"><div><h3>' + escapeHtml(region.RegionName) + '</h3></div><span class="badge ' + escapeHtml(region.StatusTone) + '">' + escapeHtml(region.StatusLabel) + '</span></div><div class="mini"><div><span>吞吐</span><strong>' + escapeHtml(region.Bandwidth || '--') + '</strong></div><div><span>延迟</span><strong>' + escapeHtml(region.Latency || '--') + '</strong></div></div></article>';
         }).join('');
       }
       function renderTop() {
-        if (!state.top.length) { els.rankList.innerHTML = '<div class="empty">当前还没有可展示的优选结果。<br>通常意味着测速尚未产出新的吞吐数据。</div>'; return; }
+        if (!state.top.length) { els.rankList.innerHTML = '<div class="empty">暂无排行数据。<br>请等待测速结果更新。</div>'; return; }
         els.rankList.innerHTML = state.top.map(function (region, index) {
           var hosts = region.Nodes.map(function (node) { return node.HostName || node.IPv4 || node.IPv6 || 'unknown-host'; }).filter(Boolean);
-          return '<div class="rank"><span class="rank-no">' + (index + 1) + '</span><div><strong>' + escapeHtml(region.RegionName) + '</strong><span>' + escapeHtml(hosts.join(' · ') || '没有节点信息') + '</span></div></div>';
+          return '<div class="rank"><div class="rank-mark"><b class="rank-no">' + (index + 1) + '</b><i class="rank-flag" aria-hidden="true"></i></div><div class="rank-copy"><strong>' + escapeHtml(region.RegionName) + '</strong><span>' + escapeHtml(hosts.join(' · ') || '没有节点信息') + '</span></div></div>';
         }).join('');
       }
-      function renderListSummary() {
-        var summary = '当前展示 ' + n(state.visible.length) + ' 个节点组';
-        if (state.server.length !== state.visible.length) summary += '，筛选命中 ' + n(state.server.length) + ' 个';
-        els.listSummary.textContent = summary;
-      }
-      function renderAll() { renderSummary(); renderRegions(); renderTop(); renderListSummary(); }
+      function renderAll() { renderSummary(); renderRegions(); renderTop(); }
       function showError(message) { els.errorBanner.textContent = message; els.errorBanner.classList.add('show'); }
       function clearError() { els.errorBanner.textContent = ''; els.errorBanner.classList.remove('show'); }
       function setLoading(loading, hint) {
         state.loading = loading;
         els.app.classList.toggle('loading', loading);
-        els.syncHint.textContent = loading ? hint : state.lastUpdated ? '数据已更新，自动刷新会继续保持最新状态。' : '正在准备节点总览。';
+        els.syncHint.textContent = loading ? hint : state.lastUpdated ? '数据已更新' : '加载节点数据中';
       }
       function updateTime() {
-        if (!state.lastUpdated) { els.lastUpdated.textContent = '尚未刷新'; return; }
-        els.lastUpdated.textContent = '最近刷新 ' + new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(state.lastUpdated);
+        if (!state.lastUpdated) { els.lastUpdated.textContent = '未刷新'; return; }
+        els.lastUpdated.textContent = '最近更新 ' + new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(state.lastUpdated);
       }
       function fetchJSON(url) {
         return fetch(url, { headers: { 'Accept': 'application/json' } }).then(function (res) {
@@ -350,7 +332,6 @@
       function loadDashboard(hint) {
         if (state.loading) return;
         clearError();
-        updateQueryUI();
         setLoading(true, hint);
         var filteredUrl = queryUrl();
         var allUrl = '/derp.json?all=true';
@@ -370,17 +351,12 @@
           setLoading(false, '');
         });
       }
-      function scheduleAutoRefresh() {
-        if (state.timer) { window.clearInterval(state.timer); state.timer = null; }
-        if (!els.autoRefreshField.checked) return;
-        state.timer = window.setInterval(function () { loadDashboard('自动刷新中，正在更新节点总览'); }, 30000);
-      }
       function runUpdate() {
         if (!canUpdateACL) return;
-        if (!window.confirm('这会把当前优选结果同步到策略配置中。确定继续吗？')) return;
+        if (!window.confirm('将当前排序结果同步到策略配置。是否继续？')) return;
         els.updateBtn.disabled = true;
-        els.updateNote.textContent = '正在提交同步请求，请稍候。';
-        els.updateOutput.textContent = '同步请求已发出，正在等待返回结果...';
+        els.updateNote.textContent = '提交同步请求中。';
+        els.updateOutput.textContent = '等待同步结果...';
         fetch('/update', { headers: { 'Accept': 'application/json' } }).then(function (res) {
           return res.text().then(function (text) {
             if (!res.ok) throw new Error(text || ('更新失败: ' + res.status));
@@ -390,39 +366,26 @@
           var data = text;
           try { data = JSON.parse(text); } catch (err) {}
           els.updateOutput.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
-          els.updateNote.textContent = '同步已完成，下面是本次执行反馈。';
+          els.updateNote.textContent = '同步完成。';
         }).catch(function (err) {
           els.updateOutput.textContent = err && err.message ? err.message : '更新失败';
-          els.updateNote.textContent = '同步过程中发生错误，请检查同步配置与返回结果。';
+          els.updateNote.textContent = '同步失败，请检查配置。';
         }).finally(function () {
           els.updateBtn.disabled = false;
         });
       }
-      els.filtersForm.addEventListener('submit', function (event) { event.preventDefault(); loadDashboard('正在根据新条件刷新结果'); });
-      els.refreshBtn.addEventListener('click', function () { loadDashboard('正在手动刷新节点总览'); });
-      els.searchField.addEventListener('input', function () { applySearch(); renderSummary(); renderRegions(); renderListSummary(); });
-      els.allField.addEventListener('change', updateQueryUI);
-      [els.statusField, els.latencyField, els.bandwidthField].forEach(function (field) {
-        field.addEventListener('input', updateQueryUI);
-        field.addEventListener('change', updateQueryUI);
-      });
-      els.autoRefreshField.addEventListener('change', function () {
-        scheduleAutoRefresh();
-        els.syncHint.textContent = els.autoRefreshField.checked ? '自动刷新已开启，每 30 秒会重新获取一次结果。' : '自动刷新已关闭，可以通过“刷新总览”按钮手动更新。';
-      });
+      els.filtersForm.addEventListener('submit', function (event) { event.preventDefault(); loadDashboard('应用筛选条件中'); });
+      els.refreshBtn.addEventListener('click', function () { loadDashboard('刷新节点数据中'); });
+      els.searchField.addEventListener('input', function () { applySearch(); renderSummary(); renderRegions(); });
       els.resetBtn.addEventListener('click', function () {
         els.statusField.value = 'alive';
         els.latencyField.value = '';
         els.bandwidthField.value = '';
         els.searchField.value = '';
-        els.allField.checked = false;
-        updateQueryUI();
-        loadDashboard('筛选条件已重置，正在恢复默认视图');
+        loadDashboard('恢复默认筛选中');
       });
       if (els.updateBtn) els.updateBtn.addEventListener('click', runUpdate);
-      updateQueryUI();
-      scheduleAutoRefresh();
-      loadDashboard('正在加载节点总览数据');
+      loadDashboard('加载节点数据中');
     })();
   </script>
 </body>
