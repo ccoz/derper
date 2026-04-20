@@ -80,12 +80,34 @@ type DERPNodeR struct {
 }
 
 func NewMap(policy *DERPMapPolicy) *Map {
+	normalizedPolicy := DERPMapPolicy{
+		RecheckInterval:   time.Hour,
+		CheckDuration:     5 * time.Second,
+		TestConcurrency:   4,
+		BaselineBandwidth: 2,
+	}
+	if policy != nil {
+		normalizedPolicy = *policy
+	}
+	if normalizedPolicy.RecheckInterval <= 0 {
+		normalizedPolicy.RecheckInterval = time.Hour
+	}
+	if normalizedPolicy.CheckDuration <= 0 {
+		normalizedPolicy.CheckDuration = 5 * time.Second
+	}
+	if normalizedPolicy.TestConcurrency <= 0 {
+		normalizedPolicy.TestConcurrency = 1
+	}
+	if normalizedPolicy.BaselineBandwidth <= 0 {
+		normalizedPolicy.BaselineBandwidth = 2
+	}
+
 	return &Map{
 		DERPMap:      NewDERPMap(),
-		policy:       policy,
+		policy:       &normalizedPolicy,
 		nextRegionID: atomic.Int32{},
 		logger:       zap.L(),
-		testPool:     pool.New().WithMaxGoroutines(policy.TestConcurrency),
+		testPool:     pool.New().WithMaxGoroutines(normalizedPolicy.TestConcurrency),
 	}
 }
 

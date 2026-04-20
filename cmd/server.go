@@ -16,7 +16,7 @@ import (
 )
 
 var (
-	derperConfig = derper.DerperConfig{}
+	derperConfig = defaultDerperConfig()
 )
 
 var serverCmd = &cobra.Command{
@@ -48,6 +48,22 @@ func bindServerFlags(flags *pflag.FlagSet) {
 	flags.String("config.DataPath", defaultDataPath(), "data path")
 	flags.String("config.Account", "", "tailscale tailnet account")
 	flags.String("config.ApiKey", "", "tailscale api key")
+}
+
+func defaultDerperConfig() derper.DerperConfig {
+	return derper.DerperConfig{
+		Address:        ":8080",
+		DataPath:       defaultDataPath(),
+		FetchInterval:  24 * time.Hour,
+		UpdateInterval: 4 * time.Hour,
+		DeleteInterval: 24 * time.Hour,
+		DERPMapPolicy: derper.DERPMapPolicy{
+			RecheckInterval:   time.Hour,
+			CheckDuration:     5 * time.Second,
+			TestConcurrency:   4,
+			BaselineBandwidth: 2,
+		},
+	}
 }
 
 func runServer() error {
@@ -129,7 +145,14 @@ func decode(input interface{}, result interface{}) error {
 }
 
 func initDerperConfig() {
-	err := decode(viper.AllSettings()["config"], &derperConfig)
+	derperConfig = defaultDerperConfig()
+
+	input := viper.AllSettings()["config"]
+	if input == nil {
+		return
+	}
+
+	err := decode(input, &derperConfig)
 	if err != nil {
 		zap.L().Fatal("failed to decode config", zap.Error(err))
 	}
