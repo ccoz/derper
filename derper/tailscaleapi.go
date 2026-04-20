@@ -1,6 +1,7 @@
 package derper
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -37,7 +38,6 @@ type DerpMap struct {
 }
 
 func generateACLConfig(regions map[int]*DERPRegionR) Config {
-	// 直接使用变量赋值创建 Config 实例
 	cfg := Config{
 		ACLs: []ACL{
 			{
@@ -46,7 +46,6 @@ func generateACLConfig(regions map[int]*DERPRegionR) Config {
 				Dst:    []string{"*:*"},
 			},
 		},
-
 		SSH: []SSH{
 			{
 				Action: "check",
@@ -55,7 +54,6 @@ func generateACLConfig(regions map[int]*DERPRegionR) Config {
 				Users:  []string{"autogroup:nonroot", "root"},
 			},
 		},
-
 		DerpMap: DerpMap{
 			OmitDefaultRegions: true,
 			Regions:            regions,
@@ -64,27 +62,47 @@ func generateACLConfig(regions map[int]*DERPRegionR) Config {
 	return cfg
 }
 
-func UpdateACL(regions map[int]*DERPRegionR, account string, api_key string) string {
-	url := "https://api.tailscale.com/api/v2/tailnet/" + account + "/acl"
-
-	cfg := generateACLConfig(regions)
-
-	// 将结构体编码为 JSON 并输出
-	out, err := json.MarshalIndent(cfg, "", "  ")
-	if err != nil {
-		fmt.Printf("failed to marshal ACL config: %v\n", err)
+func UpdateACL(regions map[int]*DERPRegionR, account string, apiKey string) (string, error) {
+	account = strings.TrimSpace(account)
+	apiKey = strings.TrimSpace(apiKey)
+	if account == "" || apiKey == "" {
+		return "", fmt.Errorf("tailscale account or api key is empty")
 	}
 
-	payload := strings.NewReader(string(out))
+	url := "https://api.tailscale.com/api/v2/tailnet/" + account + "/acl"
+	cfg := generateACLConfig(regions)
 
-	req, _ := http.NewRequest("POST", url, payload)
+	// Encode the full ACL document that will be sent to Tailscale.
+	out, err := json.MarshalIndent(cfg, "", "  ")
+	if err != nil {
+		return "", fmt.Errorf("marshal ACL config: %w", err)
+	}
 
-	req.Header.Add("Authorization", "Bearer "+api_key)
+	req, err := http.NewRequest(http.MethodPost, url, bytes.NewReader(out))
+	if err != nil {
+		return "", fmt.Errorf("create ACL request: %w", err)
+	}
+	req.Header.Set("Authorization", "Bearer "+apiKey)
+	req.Header.Set("Content-Type", "application/json")
 
-	res, _ := http.DefaultClient.Do(req)
-
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return "", fmt.Errorf("send ACL request: %w", err)
+	}
 	defer res.Body.Close()
-	body, _ := io.ReadAll(res.Body)
 
-	return string(body)
+	body, err := io.ReadAll(io.LimitReader(res.Body, 1<<20))
+	if err != nil {
+		return "", fmt.Errorf("read ACL response: %w", err)
+	}
+
+	if res.StatusCode < http.StatusOK || res.StatusCode >= http.StatusMultipleChoices {
+		msg := strings.TrimSpace(string(body))
+		if msg == "" {
+			msg = res.Status
+		}
+		return string(body), fmt.Errorf("tailscale API returned %s: %s", res.Status, msg)
+	}
+
+	return string(body), nil
 }

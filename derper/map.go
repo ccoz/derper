@@ -306,7 +306,7 @@ func (d *Map) testRegion(region *DERPRegion) {
 	d.testPool.Go(func() {
 		res, err := speedtest.CheckDerp(region.Convert(), d.policy.CheckDuration)
 		if err != nil {
-			d.logger.Error("failed to check derp", zap.Int("region_id", region.RegionID), zap.String("error", err.Error()))
+			d.logger.Debug("failed to check derp", zap.Int("region_id", region.RegionID), zap.String("error", err.Error()))
 			region.Error = err.Error()
 			region.Status = DERPRegionStatusError
 			return

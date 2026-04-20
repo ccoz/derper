@@ -77,7 +77,11 @@ func NewDerper(config DerperConfig) (*Derper, error) {
 	}
 
 	if err := derper.persistent.Load("derp_map", derper.derpMap); err != nil {
-		zap.L().Warn("failed to load derp_map from persistent storage, will rebuild from result.json", zap.Error(err))
+		if os.IsNotExist(err) {
+			zap.L().Info("derp_map cache not found, rebuilding from result.json")
+		} else {
+			zap.L().Warn("failed to load derp_map from persistent storage, will rebuild from result.json", zap.Error(err))
+		}
 		derper.LoadSourceData()
 	}
 
@@ -206,12 +210,7 @@ func (d *Derper) Start() error {
 
 	go func() {
 		for {
-			var lastFetch time.Time
-			if err := d.persistent.Load("last_fetch", &lastFetch); err != nil {
-				zap.L().Error("failed to load last_fetch", zap.Error(err))
-			}
-
-			<-time.After(d.config.FetchInterval - time.Since(lastFetch))
+			time.Sleep(d.nextRunDelay("last_fetch", d.config.FetchInterval))
 			d.LoadSourceData()
 
 			if err := d.persistent.Save("last_fetch", time.Now()); err != nil {
@@ -220,30 +219,24 @@ func (d *Derper) Start() error {
 		}
 	}()
 
+	if d.hasTailscaleConfig() {
+		go func() {
+			for {
+				time.Sleep(d.nextRunDelay("last_fetch_tailscale", d.config.UpdateInterval))
+				d.autoupdateTailscale()
+
+				if err := d.persistent.Save("last_fetch_tailscale", time.Now()); err != nil {
+					zap.L().Error("failed to save last_fetch_tailscale", zap.Error(err))
+				}
+			}
+		}()
+	} else {
+		zap.L().Info("tailscale auto update disabled", zap.String("reason", "account or api key not configured"))
+	}
+
 	go func() {
 		for {
-			var lastFetch time.Time
-			if err := d.persistent.Load("last_fetch_tailscale", &lastFetch); err != nil {
-				zap.L().Error("failed to load last_fetch_tailscale", zap.Error(err))
-			}
-
-			<-time.After(d.config.UpdateInterval - time.Since(lastFetch))
-			d.autoupdateTailscale()
-
-			if err := d.persistent.Save("last_fetch_tailscale", time.Now()); err != nil {
-				zap.L().Error("failed to save last_fetch_tailscale", zap.Error(err))
-			}
-		}
-	}()
-
-	go func() {
-		for {
-			var lastFetch time.Time
-			if err := d.persistent.Load("last_delete", &lastFetch); err != nil {
-				zap.L().Error("failed to load last_delete", zap.Error(err))
-			}
-
-			<-time.After(d.config.DeleteInterval - time.Since(lastFetch))
+			time.Sleep(d.nextRunDelay("last_delete", d.config.DeleteInterval))
 			d.ResetSourceData()
 
 			if err := d.persistent.Save("last_delete", time.Now()); err != nil {
@@ -256,6 +249,38 @@ func (d *Derper) Start() error {
 		return fmt.Errorf("listen on %s: %w", d.config.Address, err)
 	}
 	return nil
+}
+
+func (d *Derper) nextRunDelay(filename string, interval time.Duration) time.Duration {
+	if interval <= 0 {
+		return 0
+	}
+
+	var lastRun time.Time
+	err := d.persistent.Load(filename, &lastRun)
+	switch {
+	case err == nil && !lastRun.IsZero():
+		elapsed := time.Since(lastRun)
+		if elapsed < 0 {
+			return interval
+		}
+		if elapsed >= interval {
+			return 0
+		}
+		return interval - elapsed
+	case err == nil || os.IsNotExist(err):
+		if saveErr := d.persistent.Save(filename, time.Now()); saveErr != nil {
+			zap.L().Warn("failed to initialize scheduler state", zap.String("filename", filename), zap.Error(saveErr))
+		}
+		return interval
+	default:
+		zap.L().Warn("failed to load scheduler state, using current time", zap.String("filename", filename), zap.Error(err))
+		return interval
+	}
+}
+
+func (d *Derper) hasTailscaleConfig() bool {
+	return strings.TrimSpace(d.config.Account) != "" && strings.TrimSpace(d.config.ApiKey) != ""
 }
 
 // @Summary Index
@@ -307,21 +332,34 @@ func (d *Derper) sortDerp(c *fiber.Ctx) error {
 // @Success 200 {string} string
 // @Router /update [get]
 func (d *Derper) updateTailscale(c *fiber.Ctx) error {
+	if !d.hasTailscaleConfig() {
+		return fiber.NewError(fiber.StatusBadRequest, "tailscale account or api key is not configured")
+	}
+
 	m, err := d.derpMap.SortTopKDERPMap(20)
 	if err != nil {
 		return err
 	}
-	t := UpdateACL(m.Regions, d.config.Account, d.config.ApiKey)
+	t, err := UpdateACL(m.Regions, d.config.Account, d.config.ApiKey)
+	if err != nil {
+		return fiber.NewError(fiber.StatusBadGateway, err.Error())
+	}
 	return c.JSON(t)
 }
 
 func (d *Derper) autoupdateTailscale() {
-	m, err := d.derpMap.SortTopKDERPMap(20)
-	if err != nil {
+	if !d.hasTailscaleConfig() {
 		return
 	}
-	t := UpdateACL(m.Regions, d.config.Account, d.config.ApiKey)
-	fmt.Println(t)
+
+	m, err := d.derpMap.SortTopKDERPMap(20)
+	if err != nil {
+		zap.L().Warn("failed to sort DERP regions before tailscale update", zap.Error(err))
+		return
+	}
+	if _, err := UpdateACL(m.Regions, d.config.Account, d.config.ApiKey); err != nil {
+		zap.L().Warn("failed to update tailscale ACL", zap.Error(err))
+	}
 }
 
 // @securityDefinitions.basic BasicAuth

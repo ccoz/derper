@@ -60,6 +60,9 @@ func (p *Persistent) Delete(filename string) error {
 	defer lock.Unlock()
 
 	if err := os.Remove(p.RootPath + "/" + filename); err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
 		return err
 	}
 	return nil
